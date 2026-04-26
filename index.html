@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUILD A BIRTHDAY WISH CARD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1.1">
+    <link rel="icon" type="image/png" href="assets/landing-cake.png">
+</head>
+
+<body>
+    <main id="app-container">
+        <!-- Step 0: Landing -->
+        <section id="step-landing" class="view active">
+            <header id="main-header">
+                <div class="landing-icon-wrapper" style="margin-bottom: 2rem;">
+                    <img src="assets/landing-cake.png" alt="Birthday Cake"
+                        style="width: 250px; height: auto; display: block; margin: 0 auto;">
+                </div>
+                <h1 class="logo">Sanuré</h1>
+                <p class="subtitle">Craft elegant birthday greetings and personalized love cards that turn moments into
+                    memories.</p>
+            </header>
+            <div class="landing-actions"
+                style="display: flex; flex-direction: column; gap: 1rem; align-items: center; margin-top: 2rem; width: 100%; max-width: 300px; margin-left: auto; margin-right: auto;">
+                <button class="btn" onclick="nextStep(1)" style="width: 100%;">BUILD A BIRTHDAY WISH CARD</button>
+                <div
+                    style="font-size: 0.6rem; color: #666; font-family: var(--font-mono); margin-top: 1rem; letter-spacing: 1px;">
+                    MADE BY <a href="#" style="color: #666; text-decoration: underline;">@lee</a></div>
+            </div>
+        </section>
+
+        <!-- Step 1: Flowers -->
+        <section id="step-flowers" class="view hidden">
+            <h2>BUILD A BOUQUET</h2>
+            <p>Use the controls below each flower to build your custom bouquet. <span id="bouquet-counter"
+                    style="font-weight: bold; margin-left: 10px;">0/8 Selected</span></p>
+            <div class="grid flower-grid" id="flower-grid">
+                <!-- Dynamically populated -->
+            </div>
+            <div class="actions">
+                <button class="btn btn-outline" onclick="nextStep(0)">BACK</button>
+                <button class="btn btn-outline" onclick="clearFlowers()">CLEAR ALL</button>
+                <button class="btn next-btn" onclick="nextStep(2)" disabled id="btn-next-flowers">CHOOSE CAKE</button>
+            </div>
+        </section>
+
+        <!-- Step 2: Cakes -->
+        <section id="step-cakes" class="view hidden">
+            <h2>CHOOSE A CAKE</h2>
+            <p>Pick the perfect birthday cake.</p>
+            <div class="grid cake-grid" id="cake-grid">
+                <!-- Dynamically populated -->
+            </div>
+            <div class="actions">
+                <button class="btn btn-outline" onclick="nextStep(1)">BACK</button>
+                <button class="btn next-btn" onclick="nextStep(3)" disabled id="btn-next-cakes">WRITE NOTE</button>
+            </div>
+        </section>
+
+        <!-- Step 3: Note -->
+        <section id="step-note" class="view hidden">
+            <h2>WRITE THE CARD</h2>
+            <div class="card-composer">
+                <input type="text" id="note-to" placeholder="Dear Beloved," />
+                <textarea id="note-message" placeholder="happy birthday my love.
+you make life feel softer and brighter just by being in it.
+wishing you a day full of calm joy, little smiles, and everything you secretly hope for"></textarea>
+                <input type="text" id="note-from" placeholder="Sincerely, Secret Admirer" />
+            </div>
+            <div class="actions">
+                <button class="btn btn-outline" onclick="nextStep(2)">BACK</button>
+                <button class="btn next-btn" onclick="finishSetup()">FINISH</button>
+            </div>
+        </section>
+
+        <!-- Step 4: Result - Cut Cake -->
+        <section id="step-result-cake" class="view hidden">
+            <div id="result-cake-view">
+                <h2 class="fade-in">Click the cake to cut it...</h2>
+                <div class="cake-display-container">
+                    <div id="result-cake" class="cake-sprite" onclick="cutCake()" style="cursor: pointer;"></div>
+                </div>
+                <div class="actions" style="margin-top: 2rem;">
+                    <button class="btn btn-outline" onclick="shareLink()">SHARE LINK</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 5: Result - Final Surprise -->
+        <section id="step-result-final" class="view hidden">
+            <div id="result-bouquet-view">
+                <div class="bouquet-container" id="bouquet-container">
+                    <!-- Flowers arranged here -->
+                </div>
+                <div class="card-display fade-in-up">
+                    <p class="card-to" id="display-to"></p>
+                    <p class="card-message" id="display-message"></p>
+                    <p class="card-from" id="display-from"></p>
+                </div>
+                <button class="btn btn-small mt-4 fade-in-up" onclick="location.reload()" style="animation-delay: 2s;">MAKE
+                    ANOTHER</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

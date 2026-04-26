@@ -1,0 +1,526 @@
+/* Variables */
+:root {
+    --bg-color: #fcfbf4;
+    --text-color: #1a1a1a;
+    --border-color: rgba(255, 255, 255, 0.3);
+    --accent-color: #ff9a9e;
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --font-serif: 'Playfair Display', serif;
+    --font-mono: 'Courier Prime', monospace;
+    --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Reset & Base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-mono);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#app-container {
+    width: 100%;
+    max-width: 800px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    #app-container {
+        padding: 2rem;
+    }
+}
+
+/* Header */
+#main-header {
+    margin-bottom: 3rem;
+    margin-top: 2rem;
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    color: #000;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #555;
+}
+
+/* Views */
+.view {
+    width: 100%;
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.view.hidden {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+h2 {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+p {
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+/* Grids */
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+    margin-bottom: 3rem;
+}
+
+.item-card-wrapper {
+    flex: 1 1 260px;
+    max-width: 320px;
+    display: flex;
+    justify-content: center;
+}
+
+.cake-grid {
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .cake-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.item-card {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 80px;
+    padding: 16px;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .item-card {
+        padding: 24px;
+    }
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.item-card.selected {
+    border-color: var(--accent-color);
+    border-width: 2px;
+    background-color: rgba(255, 154, 158, 0.1);
+    box-shadow: 0 8px 32px rgba(255, 154, 158, 0.2);
+}
+
+/* Sprites */
+.sprite-container {
+    width: 140px;
+    height: 140px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+    transition: var(--transition);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.item-card.selected .sprite-container {
+    /* removed black border */
+}
+
+.flower-sprite {
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.flower-info {
+    margin: 1rem 0;
+}
+
+.flower-name {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 0.2rem;
+}
+
+.flower-color {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin-bottom: 0.2rem;
+}
+
+.flower-desc {
+    font-size: 0.75rem;
+    font-style: italic;
+    color: #95a5a6;
+}
+
+.qty-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    background: #eeeeee;
+    border-radius: 50px;
+    padding: 4px 8px;
+    margin-top: 1rem;
+    width: 100%;
+    max-width: 140px;
+}
+
+.qty-controls button {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    color: #5d6d7e;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.qty-controls button:hover {
+    transform: scale(1.1);
+    color: var(--accent-color);
+}
+
+.qty-controls span {
+    font-weight: bold;
+    min-width: 20px;
+}
+
+.cake-sprite {
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Buttons */
+.btn {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 1.2rem 2.5rem;
+    border-radius: 50px;
+    border: none;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    transition: var(--transition);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn:hover:not(:disabled) {
+    background: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-small {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.7rem;
+    border-radius: 40px;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #000;
+    border: 1px solid #000;
+}
+
+.btn-outline:hover:not(:disabled) {
+    background-color: #f0f0f0;
+}
+
+.next-btn {
+    background: #000;
+    color: #fff;
+}
+
+.next-btn:hover:not(:disabled) {
+    background: #ff858a;
+    box-shadow: 0 10px 30px rgba(255, 154, 158, 0.4);
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    .actions {
+        gap: 0.5rem;
+        padding: 0 0.5rem;
+    }
+    .actions .btn {
+        padding: 0.8rem 1rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* Note Composer */
+.card-composer {
+    width: 100%;
+    max-width: 500px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 4px solid var(--glass-border); /* Thicker border */
+    padding: 2.5rem; /* Increased padding to fix 'tight' feeling */
+    border-radius: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.05);
+}
+
+@media (min-width: 768px) {
+    .card-composer {
+        padding: 3rem;
+        gap: 1.5rem;
+    }
+}
+
+.card-composer input, .card-composer textarea {
+    font-family: var(--font-mono);
+    border: none;
+    outline: none;
+    width: 100%;
+    background: transparent;
+    font-size: 1rem;
+}
+
+.card-composer input {
+    font-weight: bold;
+}
+
+.card-composer textarea {
+    resize: none;
+    height: 150px;
+    color: #444;
+}
+
+.card-composer input::placeholder, .card-composer textarea::placeholder {
+    color: #aaa;
+}
+
+/* Result View */
+#step-result {
+    padding-top: 2rem;
+}
+
+/* Cake View Phase 1 */
+#result-cake-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cake-display-container {
+    position: relative;
+    width: 280px; /* Slightly smaller for mobile fit */
+    height: 280px;
+    max-width: 90vw;
+    max-height: 90vw;
+    margin: 2rem auto;
+}
+
+#result-cake {
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+}
+
+.cake-cut-anim {
+    animation: cakeFadeOut 1s forwards cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes cakeFadeOut {
+    0% { transform: scale(1); opacity: 1; filter: blur(0); }
+    50% { transform: scale(1.1); opacity: 0.5; filter: blur(5px); }
+    100% { transform: scale(0.8); opacity: 0; filter: blur(10px); }
+}
+
+/* Bouquet Reveal */
+#result-bouquet-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.bouquet-container {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    margin-bottom: -50px; /* Overlap with card */
+    z-index: 1;
+}
+
+.flower-sprite, .cake-sprite {
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.bouquet-flower {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.15));
+    transition: all 1s ease-out;
+    opacity: 0;
+    transform: scale(0) translateY(50px);
+}
+
+.bouquet-flower.revealed {
+    opacity: 1;
+}
+
+.card-display {
+    background: #fff;
+    padding: 2rem;
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid #eee;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    z-index: 2;
+    position: relative;
+    border-radius: 80px; /* Match ultra-rounded theme */
+}
+
+@media (min-width: 768px) {
+    .card-display {
+        padding: 3rem;
+    }
+}
+
+.card-to {
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.card-message {
+    font-family: var(--font-mono); /* Changed to match other fonts */
+    font-size: 1.1rem; /* Slightly smaller for mono font */
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 2.5rem;
+    white-space: pre-wrap;
+    text-align: center;
+}
+
+.card-from {
+    font-weight: bold;
+    text-align: right;
+    color: #666;
+}
+
+/* Animations */
+.fade-out {
+    animation: fadeOut 1s forwards;
+}
+
+.fade-in {
+    animation: fadeIn 1s forwards;
+}
+
+.fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 1s forwards;
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; pointer-events: none; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Utility */
+.mt-4 {
+    margin-top: 2rem;
+}
